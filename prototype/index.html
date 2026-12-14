@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>塔羅練習室｜進階練習</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="deck.js" defer></script>
+  <script src="study.js" defer></script>
+</head>
+<body>
+  <header class="wrapper masthead">
+    <a href="../index.html">第一版</a>
+    <nav aria-label="練習模式">
+      <a href="#recall">牌義回想</a>
+      <a href="#reading">三牌解讀</a>
+    </nav>
+  </header>
+  <main class="wrapper">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title">塔羅練習室</h1>
+        <p>從記住一張牌，到讀懂三張牌的關係。</p>
+      </div>
+      <div class="progress">
+        <label for="learned" id="progress-label">已練習 0／22 張</label>
+        <progress id="learned" max="22" value="0"></progress>
+        <small id="due-label">目前沒有待複習的牌</small>
+      </div>
+    </section>
+
+    <section id="recall" class="panel" aria-labelledby="recall-title">
+      <div class="section-head">
+        <div><h2 id="recall-title">牌義回想</h2><p>先寫下記得的關鍵字，翻牌後自己評估。</p></div>
+        <div class="actions">
+          <button type="button" id="new-card">練新牌</button>
+          <button type="button" class="secondary" id="review-card">複習不熟的牌</button>
+        </div>
+      </div>
+      <div class="study-layout">
+        <div id="single-card" class="card-slot"></div>
+        <div class="answer">
+          <label for="keywords">你想到的牌義</label>
+          <input id="keywords" type="text" placeholder="輸入一到三個關鍵字" autocomplete="off" maxlength="200">
+          <button type="button" id="reveal">翻看牌義</button>
+          <div id="feedback" hidden>
+            <p id="meaning" class="meaning"></p>
+            <p id="previous-answer" hidden></p>
+            <p id="visual-cue"></p>
+            <p id="card-question"></p>
+            <fieldset>
+              <legend>這張牌記得多熟？</legend>
+              <div class="actions" id="ratings">
+                <button type="button" class="secondary" data-rating="again">忘了</button>
+                <button type="button" class="secondary" data-rating="hard">有點模糊</button>
+                <button type="button" class="secondary" data-rating="good">記得</button>
+              </div>
+            </fieldset>
+          </div>
+          <p id="study-status" class="status" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="reading" class="panel" aria-labelledby="reading-title">
+      <div class="section-head">
+        <div><h2 id="reading-title">三牌解讀</h2><p>依序寫出現況、阻礙和下一步，再看示範。</p></div>
+        <div class="select-wrap">
+          <label for="scenario">練習情境</label>
+          <select id="scenario">
+            <option value="project">卡住的專題</option>
+            <option value="habit">難以維持的習慣</option>
+            <option value="choice">兩個方向之間</option>
+          </select>
+        </div>
+      </div>
+      <p id="scenario-text" class="scenario"></p>
+      <div id="spread" class="spread"></div>
+      <label for="reading-draft">你的解讀</label>
+      <textarea id="reading-draft" rows="5" maxlength="5000" placeholder="先說你看見的現況，再接上阻礙，最後寫一個可以做的行動。"></textarea>
+      <p id="draft-status" class="status" role="status"></p>
+      <details id="sample">
+        <summary>看示範解讀</summary>
+        <p id="sample-text"></p>
+        <p id="sample-note"></p>
+      </details>
+    </section>
+    <noscript>請開啟瀏覽器的 JavaScript 以使用練習功能。</noscript>
+  </main>
+  <footer class="wrapper">
+    <p>22 張大阿爾克那・正位｜練習紀錄留在這個瀏覽器。</p>
+    <p>牌圖由 Pamela Colman Smith 繪製。<a href="https://commons.wikimedia.org/wiki/File:Rider-Waite_Major_Arcana_full.png">圖像來源</a></p>
+  </footer>
+</body>
+</html>
