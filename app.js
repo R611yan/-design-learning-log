@@ -35,8 +35,9 @@ function element(tag, value, className) {
   return node;
 }
 
-function renderCard([name, meaning, question]) {
+function renderCard([name, meaning, question], position) {
   const card = element("article", "", "card");
+  if (position) card.append(element("p", position, "position"));
   card.append(element("h3", name, "card-name"));
 
   const answer = element("details", "");
@@ -49,8 +50,34 @@ function renderCard([name, meaning, question]) {
   return card;
 }
 
-document.querySelector("#draw").addEventListener("click", () => {
-  const card = deck[Math.floor(Math.random() * deck.length)];
-  cards.replaceChildren(renderCard(card));
-  announcement.textContent = `抽到${card[0]}，請回想牌義。`;
-});
+const reading = document.querySelector("#reading");
+const interpretation = document.querySelector("#interpretation");
+const positions = ["現況", "阻礙", "可採取的行動"];
+
+function drawCards(count) {
+  const available = [...deck];
+  return Array.from({ length: count }, () => {
+    const index = Math.floor(Math.random() * available.length);
+    return available.splice(index, 1)[0];
+  });
+}
+
+function startPractice(count) {
+  const isSpread = count === positions.length;
+  if (interpretation.value.trim() && !window.confirm("重新抽牌會清空這次解讀，確定要繼續嗎？")) {
+    return;
+  }
+
+  const drawn = drawCards(count);
+  cards.replaceChildren(...drawn.map((card, index) =>
+    renderCard(card, isSpread ? positions[index] : null)
+  ));
+  reading.hidden = !isSpread;
+  interpretation.value = "";
+  announcement.textContent = isSpread
+    ? `抽到三張牌：${drawn.map(([name], index) => `${positions[index]}，${name}`).join("、")}。`
+    : `抽到${drawn[0][0]}，請回想牌義。`;
+}
+
+document.querySelector("#draw").addEventListener("click", () => startPractice(1));
+document.querySelector("#spread").addEventListener("click", () => startPractice(3));

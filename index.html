@@ -16,11 +16,19 @@
     </header>
     <section class="panel" aria-labelledby="practice-title">
       <div class="section-heading">
-        <h2 id="practice-title">單牌練習</h2>
-        <button id="draw" type="button">抽一張牌</button>
+        <h2 id="practice-title">抽牌練習</h2>
+        <div class="actions">
+          <button id="draw" type="button">抽一張牌</button>
+          <button id="spread" type="button">抽三張牌</button>
+        </div>
       </div>
       <p id="announcement" role="status" class="visually-hidden"></p>
-      <div id="cards" class="cards"><p>點「抽一張牌」開始。</p></div>
+      <div id="cards" class="cards"><p>選擇抽一張或三張牌開始。</p></div>
+      <section id="reading" class="reading" hidden aria-labelledby="reading-title">
+        <h3 id="reading-title">把三張牌串起來</h3>
+        <label for="interpretation">先用一句話描述現況，再說卡在哪裡，最後寫下可以採取的一個行動。</label>
+        <textarea id="interpretation" rows="4"></textarea>
+      </section>
     </section>
   </main>
 </body>
