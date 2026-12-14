@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用 22 張大阿爾克那練習塔羅牌義，從一張牌開始。">
+  <title>塔羅練習室</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>塔羅練習室</h1>
+      <p>先想想牌的意思，再翻牌核對。使用 22 張大阿爾克那正位牌。</p>
+    </header>
+    <section class="panel" aria-labelledby="practice-title">
+      <div class="section-heading">
+        <h2 id="practice-title">單牌練習</h2>
+        <button id="draw" type="button">抽一張牌</button>
+      </div>
+      <p id="announcement" role="status" class="visually-hidden"></p>
+      <div id="cards" class="cards"><p>點「抽一張牌」開始。</p></div>
+    </section>
+  </main>
+</body>
+</html>
